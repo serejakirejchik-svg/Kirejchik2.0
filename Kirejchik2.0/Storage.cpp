@@ -686,7 +686,7 @@ void DeleteProduct()
 			}
 			else
 			{
-				std::wcout << L"Подтвердите удаление товара " << nameArr[id] <<
+				    std::wcout << L"Подтвердите удаление товара " << nameArr[id] <<
 					L"\nВведите пароль СуперАдминистратора: ";
 					Getline(pass);
 					if (pass == PassArr[0])
@@ -701,10 +701,10 @@ void DeleteProduct()
 						Sleep(668);
 
 						currentStoragesize -= countArr[id];
-						ArrDeleteIndex(idArr, sizeSt, id);
-						ArrDeleteIndex(nameArr, sizeSt, id);
-						ArrDeleteIndex(countArr, sizeSt, id);
-						ArrDeleteIndex(priceArr, sizeSt, id);
+						ArrDeleteByIndex(idArr, sizeSt, id);
+						ArrDeleteByIndex(nameArr, sizeSt, id);
+						ArrDeleteByIndex(countArr, sizeSt, id);
+						ArrDeleteByIndex(priceArr, sizeSt, id);
 						sizeSt--;
 
 						for (size_t i = 0; i < sizeSt; i++)

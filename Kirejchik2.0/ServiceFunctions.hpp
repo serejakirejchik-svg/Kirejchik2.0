@@ -39,7 +39,7 @@ void ArrPushBack(ArrType*& arr, size_t size)
 }
 
 template<class ArrType>
-void ArrDeleteIndex(ArrType*& arr, size_t size, size_t index)
+void ArrDeleteByIndex(ArrType*& arr, size_t size, size_t index)
 {
 	size--;
 	ArrType* temp = new ArrType[size];

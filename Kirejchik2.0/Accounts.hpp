@@ -27,12 +27,15 @@ extern bool isSetCreated;
 extern  std::unordered_set<wchar_t>loginSymbols;
 extern  std::unordered_set<wchar_t>passSymbols;
 
-void ShopUsers(int mood = 0);
+void ShopUsers(int mode = 0);
+
 void ChangeAccounts();
 void CreateNewAccount();
 bool CheckLogin(const std::wstring& login);
 bool CheckPass(const std::wstring& pass);
 
 void CreatedSet();
-
+void ChangePass();
+void ChangeStatus();
+void DeleteAccount();
 #endif // !_ACCOUNTS_HPP_
