@@ -12,8 +12,11 @@ double maxPrice = 1337;
 
 bool IsStorageCreated = false;
 
+
+
 void CreateStorage(int mode)
 {
+
 	if (mode == 0 && !IsStorageCreated) {
 		const size_t staticSize = 12;
 
@@ -102,7 +105,7 @@ void ShowStorage(int mode)
 			std::wcout << idArr[i] << L"\t" << std::left << std::setw(30) << nameArr[i]
 				<< L"\t\t" << countArr[i] << L"\t" << std::setprecision(2) << priceArr[i] << L"\n";
 		}
-		system("pause");
+		
 	}
 	else if (mode == 1)
 	{

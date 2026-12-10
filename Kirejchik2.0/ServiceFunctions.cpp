@@ -16,7 +16,7 @@ bool IsNumber(const std::wstring& str)
 
 		for (size_t i = 0; i < str.size(); i++)
 		{
-			if (!std::isdigit(str[i]))
+			if (!std::iswdigit(str[i]))
 			{
 				std::wcout << L"Введенные данные не является числом \n\n";
 				Sleep(1500);
@@ -37,5 +37,16 @@ bool IsNotSafe(const std::wstring& chooseName, std::wstring* nameArr, size_t nam
 	return true;
 }
 
+int IsNotSafe(const int& id, size_t* idArrCheck, size_t idArrSize)
+{
+	for (size_t i = 0; i < idArrSize ; i++)
+	{
+		if (id == idArrCheck[i] - 1)
+		{
+			return i;
+		}
+	}
+	return -1;
+}
 
 

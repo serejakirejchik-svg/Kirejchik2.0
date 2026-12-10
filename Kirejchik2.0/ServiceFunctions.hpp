@@ -10,11 +10,15 @@
 void Getline(std::wstring& str);
 bool IsNumber(const std::wstring& str);
 bool IsNotSafe(const std::wstring& chooseName, std::wstring*nameArr, size_t nameArrSize);
+
+int IsNotSafe(const int& id, size_t* idArrCheck, size_t idArrSize);
 inline void Err()
 {
 	std::wcout << L"\n\nНеккоректный ввод!!!";
 	Sleep(2000);
 }
+
+
 
 template<typename Arrtype>
 void FillArray(Arrtype* dynamArr, Arrtype* staticArr, size_t commonSize)
