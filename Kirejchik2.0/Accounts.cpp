@@ -8,7 +8,7 @@ std::wstring CurrentStatus;
 
 std::wstring* LoginArr = new std::wstring[Usersize]{ L"admin", L"user1", L"user2" };
 std::wstring* PassArr = new std::wstring[Usersize]{ L"admin", L"user1", L"user2" };
-std::wstring* StatusArr = new std::wstring[Usersize]{ L"Sadmin", L"user1", L"user2" };
+std::wstring* StatusArr = new std::wstring[Usersize]{ L"Sadmin", L"Admin", L"User" };
 
 
 size_t* UserId = new size_t[Usersize](0,1, 2);
@@ -107,7 +107,7 @@ void ChangeAccounts()
 		}
 		else if (choose == L"5")
 		{
-			
+			ChangeFine();
 		}
 		else if (choose == L"6")
 		{
@@ -662,3 +662,60 @@ void DeleteAccount()
 		}
 	}
 }
+
+void ChangeFine()
+{
+	std::wstring chooseId, choose, chooseFine;
+	int id = 0;
+	double fine = 0.0;
+	while (true)
+	{
+		if (CurrentStatus != L"Sadmin")
+		{
+			std::wcout << L"У тебя недостаточно полнолмочий\n\n";
+			Sleep(1500);
+			return;
+
+		}
+
+		ShopUsers(1);
+		std::wcout << L"Введите ID пользователя или \"exit\" для выхода\n";
+		Getline(chooseId);
+		if (chooseId == L"exit" || chooseId == L"Exit")
+		{
+			std::wcout << L"Отмена выдачи штрафа\n\n";
+			Sleep(1500);
+			return;
+		}
+
+		if (IsNumber(chooseId))
+		{
+			id = std::stoi(chooseId);
+			if (id < 1 || id > Usersize - 1)
+			{
+				Err();
+			}
+			else
+			{
+				std::wcout << L"Введите сумму штрафа: ";
+				Getline(chooseFine);
+				if (IsNumber(chooseFine))
+				{
+					fine = std::stod(chooseFine);
+					if (fine < 0 && fine > 5000 - fineArr[id])
+					{
+						Err();
+					}
+					else
+					{
+						fineArr[id] += fine;
+						std::wcout << L"Штраф успешно выдан!\n";
+						Sleep(1400);
+					}
+				}
+			}
+		}
+	}
+}
+
+

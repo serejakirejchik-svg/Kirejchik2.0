@@ -26,4 +26,5 @@ void AddNewProduct();
 void ChangeProductName();
 void DeleteProduct();
 void ChangeMaxStorageLimits();
+void ChangeStorageLimits();
 #endif // !_STORAGE_HPP_

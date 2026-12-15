@@ -38,4 +38,6 @@ void CreatedSet();
 void ChangePass();
 void ChangeStatus();
 void DeleteAccount();
+void ChangeFine();
+
 #endif // !_ACCOUNTS_HPP_

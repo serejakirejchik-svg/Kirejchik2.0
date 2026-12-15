@@ -264,3 +264,16 @@
 
 		checkSize = 0;
 	}
+
+	void ShowIncome()
+	{
+		system("cls");
+		std::wcout << L"Наличие в кассе: " << cashBox << L"\n";
+		std::wcout << L"Доход за безналичный расчёт: " << nonCashIncome << L"\n";
+		std::wcout << L"Доход за наличный расчет: " << cashIncome << L"\n\n";
+		std::wcout << L"Ваши продажи: " << salesArr[CurrentId] << L"\n";
+		std::wcout << L"Ваша премия: " << salesArr[CurrentId] * 0.01 << L"\n";
+		std::wcout << L"Ваши штрафы: " << fineArr[CurrentId] << L"\n\n";
+		std::wcout << L"Общий доход смены: " << cashIncome + nonCashIncome << L"\n\n";
+		system("pause");
+	}

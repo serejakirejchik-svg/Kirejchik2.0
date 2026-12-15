@@ -18,4 +18,6 @@ void Selling();
 void PrintCheck(const double& totalSum);
 void CheckArrDeleted();
 
+void ShowIncome();
+
 #endif // !_SELLINGS_HPP_
